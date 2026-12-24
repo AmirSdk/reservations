@@ -22,6 +22,7 @@ public class SpringSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Pages accessibles sans être connecté
                         .requestMatchers("/", "/login", "/error", "/css/**", "/js/**").permitAll()
+                        .requestMatchers("/forgot-password", "/reset-password").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         // Tout le reste demande une connexion
                         .anyRequest().authenticated())
