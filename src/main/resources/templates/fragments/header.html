@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
 <header th:fragment="header">
     <strong>Réservations</strong>
@@ -7,6 +8,15 @@
         <a th:href="@{/}">Accueil</a> |
         <a th:href="@{/artists}">Artistes</a>
     </nav>
+    <div sec:authorize="!isAuthenticated()">
+        <a th:href="@{/login}">Se connecter</a>
+    </div>
+    <div sec:authorize="isAuthenticated()">
+        Bonjour <span sec:authentication="name">Bob</span> !
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit">Se déconnecter</button>
+        </form>
+    </div>
 </header>
 </body>
 </html>
