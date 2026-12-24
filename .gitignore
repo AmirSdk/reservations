@@ -1,5 +1,9 @@
 HELP.md
 target/
+
+### Mots de passe ###
+.env
+
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

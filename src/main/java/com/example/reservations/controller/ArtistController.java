@@ -1,91 +1,88 @@
-
 package com.example.reservations.controller;
 
 import com.example.reservations.model.Artist;
-import com.example.reservations.repository.ArtistRepository;
+import com.example.reservations.service.ArtistService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @Controller
 public class ArtistController {
 
-    private final ArtistRepository artistRepository;
+    private final ArtistService artistService;
 
-    public ArtistController(ArtistRepository artistRepository) {
-        this.artistRepository = artistRepository;
+    public ArtistController(ArtistService artistService) {
+        this.artistService = artistService;
     }
 
-
+    // Liste des artistes
     @GetMapping("/artists")
     public String listArtists(Model model) {
-        model.addAttribute("artists", artistRepository.findAll());
+        model.addAttribute("artists", artistService.getAllArtists());
         return "artists/list";
     }
 
+    // Fiche d'un artiste
+    @GetMapping("/artists/{id}")
+    public String showArtist(@PathVariable Long id, Model model) {
+        model.addAttribute("artist", artistService.getArtist(id));
+        return "artists/show";
+    }
+
+    // Formulaire d'ajout
     @GetMapping("/artists/new")
     public String showCreateForm(Model model) {
         model.addAttribute("artist", new Artist());
         return "artists/create";
     }
 
-
+    // Enregistrement d'un nouvel artiste
     @PostMapping("/artists")
-    public String createArtist(@ModelAttribute Artist artist) {
-        artistRepository.save(artist);
+    public String createArtist(
+            @Valid @ModelAttribute("artist") Artist artist,
+            BindingResult bindingResult) {
+
+        if (bindingResult.hasErrors()) {
+            return "artists/create";
+        }
+
+        artistService.addArtist(artist);
         return "redirect:/artists";
     }
 
-
+    // Formulaire de modification
     @GetMapping("/artists/{id}/edit")
     public String showEditForm(@PathVariable Long id, Model model) {
-        Artist artist = artistRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Artiste introuvable : " + id
-                ));
-
-        model.addAttribute("artist", artist);
-
+        model.addAttribute("artist", artistService.getArtist(id));
         return "artists/edit";
     }
 
-
-    @PostMapping("/artists/{id}")
+    // Enregistrement des modifications
+    @PutMapping("/artists/{id}")
     public String updateArtist(
             @PathVariable Long id,
-            @ModelAttribute Artist artist) {
+            @Valid @ModelAttribute("artist") Artist artist,
+            BindingResult bindingResult) {
 
-        Artist existingArtist = artistRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Artiste introuvable : " + id
-                ));
-
-        existingArtist.setFirstname(artist.getFirstname());
-        existingArtist.setLastname(artist.getLastname());
-
-        artistRepository.save(existingArtist);
-
-        return "redirect:/artists";
-    }
-
-
-    @PostMapping("/artists/{id}/delete")
-    public String deleteArtist(@PathVariable Long id) {
-
-        if (!artistRepository.existsById(id)) {
-            throw new IllegalArgumentException(
-                    "Artiste introuvable : " + id
-            );
+        if (bindingResult.hasErrors()) {
+            return "artists/edit";
         }
 
-        artistRepository.deleteById(id);
-
-        return "redirect:/artists";
+        artistService.updateArtist(id, artist);
+        return "redirect:/artists/" + id;
     }
 
-
+    // Suppression d'un artiste
+    @DeleteMapping("/artists/{id}")
+    public String deleteArtist(@PathVariable Long id) {
+        artistService.deleteArtist(id);
+        return "redirect:/artists";
+    }
 }
-

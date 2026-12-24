@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<head>
+    <title>Fiche d'un artiste</title>
+</head>
+<body>
+<main layout:fragment="content">
+
+<h1 th:text="|${artist.firstname} ${artist.lastname}|">Prénom Nom</h1>
+
+<a th:href="@{/artists/{id}/edit(id=${artist.id})}">Modifier</a>
+<form th:action="@{/artists/{id}(id=${artist.id})}" th:method="delete"
+      style="display: inline;"
+      onsubmit="return confirm('Supprimer cet artiste ?');">
+    <button type="submit">Supprimer</button>
+</form>
+
+<p><a th:href="@{/artists}">Retour à la liste</a></p>
+
+</main>
+</body>
+</html>

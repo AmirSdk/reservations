@@ -6,6 +6,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "artists")
@@ -15,7 +17,12 @@ public class Artist {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Le prénom est obligatoire.")
+    @Size(max = 60, message = "Le prénom ne peut pas dépasser 60 caractères.")
     private String firstname;
+
+    @NotBlank(message = "Le nom est obligatoire.")
+    @Size(max = 60, message = "Le nom ne peut pas dépasser 60 caractères.")
     private String lastname;
 
     public Artist() {

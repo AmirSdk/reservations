@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Projet Réservations</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 0 auto; padding: 1rem; }
+        header, footer { padding: 0.5rem 0; }
+        td, th { padding: 0.3rem 0.6rem; }
+        .fieldError { color: #b00020; }
+    </style>
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main layout:fragment="content"></main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
