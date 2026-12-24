@@ -9,7 +9,8 @@
         <a th:href="@{/artists}">Artistes</a>
     </nav>
     <div sec:authorize="!isAuthenticated()">
-        <a th:href="@{/login}">Se connecter</a>
+        <a th:href="@{/login}">Se connecter</a> |
+        <a th:href="@{/register}">S'inscrire</a>
     </div>
     <div sec:authorize="isAuthenticated()">
         Bonjour <span sec:authentication="name">Bob</span> !
