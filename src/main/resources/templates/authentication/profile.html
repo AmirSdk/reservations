@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<head>
+    <title>Mon profil</title>
+</head>
+<body>
+<main layout:fragment="content">
+
+<h1>Mon profil</h1>
+<h2 th:text="|${user.firstname} ${user.lastname}|">Prénom Nom</h2>
+
+<table>
+    <tr><th>Login</th><td th:text="${user.login}"></td></tr>
+    <tr><th>E-mail</th><td th:text="${user.email}"></td></tr>
+    <tr><th>Langue</th><td th:text="${language}"></td></tr>
+    <tr><th>Rôle</th><td th:text="${user.role.value}"></td></tr>
+</table>
+
+<p><a th:href="@{/profile/edit}">Modifier</a></p>
+<form th:action="@{/profile}" th:method="delete"
+      onsubmit="return confirm('Supprimer votre compte ? Cette action est irréversible.');">
+    <button type="submit">Supprimer mon compte</button>
+</form>
+
+</main>
+</body>
+</html>

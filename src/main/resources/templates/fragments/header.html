@@ -14,6 +14,7 @@
     </div>
     <div sec:authorize="isAuthenticated()">
         Bonjour <span sec:authentication="name">Bob</span> !
+        <a th:href="@{/profile}">Mon profil</a>
         <form th:action="@{/logout}" method="post" style="display: inline;">
             <button type="submit">Se déconnecter</button>
         </form>

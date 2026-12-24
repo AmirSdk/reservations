@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<head>
+    <title>Modifier mon profil</title>
+</head>
+<body>
+<main layout:fragment="content">
+
+<h1>Modifier mon profil</h1>
+
+<form th:action="@{/profile}" th:object="${profile}" th:method="put">
+    <div>
+        <label for="firstname">Prénom :</label>
+        <input type="text" id="firstname" th:field="*{firstname}" maxlength="60" required>
+        <p class="fieldError" th:if="${#fields.hasErrors('firstname')}" th:errors="*{firstname}"></p>
+    </div>
+    <div>
+        <label for="lastname">Nom :</label>
+        <input type="text" id="lastname" th:field="*{lastname}" maxlength="60" required>
+        <p class="fieldError" th:if="${#fields.hasErrors('lastname')}" th:errors="*{lastname}"></p>
+    </div>
+    <div>
+        <label for="email">E-mail :</label>
+        <input type="email" id="email" th:field="*{email}" maxlength="255" required>
+        <p class="fieldError" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+    </div>
+    <div>
+        <label for="langue">Langue :</label>
+        <select id="langue" th:field="*{langue}" required>
+            <option value="">Choisissez votre langue</option>
+            <option th:each="language : ${languages}" th:value="${language.code}"
+                    th:text="${language.description}"></option>
+        </select>
+        <p class="fieldError" th:if="${#fields.hasErrors('langue')}" th:errors="*{langue}"></p>
+    </div>
+
+    <h2>Changer le mot de passe</h2>
+    <p>Laissez ces deux champs vides pour garder le mot de passe actuel.</p>
+    <div>
+        <label for="password">Nouveau mot de passe :</label>
+        <input type="password" id="password" th:field="*{password}" autocomplete="new-password">
+        <p class="fieldError" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+    </div>
+    <div>
+        <label for="confirmPassword">Confirmer le mot de passe :</label>
+        <input type="password" id="confirmPassword" th:field="*{confirmPassword}" autocomplete="new-password">
+    </div>
+    <p class="fieldError" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></p>
+
+    <button type="submit">Enregistrer</button>
+</form>
+
+<p><a th:href="@{/profile}">Annuler</a></p>
+
+</main>
+</body>
+</html>
