@@ -9,10 +9,22 @@
         header, footer { padding: 0.5rem 0; }
         td, th { padding: 0.3rem 0.6rem; }
         .fieldError { color: #b00020; }
+        .alert { padding: 0.1rem 1rem; margin: 1rem 0; border-radius: 4px; }
+        .alert-success { background: #e3f4e5; color: #1b5e20; }
+        .alert-danger { background: #fdecea; color: #b00020; }
     </style>
 </head>
 <body>
 <header th:replace="~{fragments/header :: header}"></header>
+<!-- Zone de notification, affichée sur toutes les pages -->
+<div id="notification">
+    <div th:if="${successMessage}" class="alert alert-success">
+        <p th:text="${successMessage}"></p>
+    </div>
+    <div th:if="${errorMessage}" class="alert alert-danger">
+        <p th:text="${errorMessage}"></p>
+    </div>
+</div>
 <main layout:fragment="content"></main>
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>

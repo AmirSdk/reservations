@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class ArtistController {
@@ -47,13 +49,17 @@ public class ArtistController {
     @PostMapping("/artists")
     public String createArtist(
             @Valid @ModelAttribute("artist") Artist artist,
-            BindingResult bindingResult) {
+            BindingResult bindingResult,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
         if (bindingResult.hasErrors()) {
+            model.addAttribute("errorMessage", "Échec de la création de l'artiste !");
             return "artists/create";
         }
 
         artistService.addArtist(artist);
+        redirectAttributes.addFlashAttribute("successMessage", "Artiste créé avec succès.");
         return "redirect:/artists";
     }
 
@@ -69,20 +75,30 @@ public class ArtistController {
     public String updateArtist(
             @PathVariable Long id,
             @Valid @ModelAttribute("artist") Artist artist,
-            BindingResult bindingResult) {
+            BindingResult bindingResult,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
         if (bindingResult.hasErrors()) {
+            model.addAttribute("errorMessage", "Échec de la modification de l'artiste !");
             return "artists/edit";
         }
 
         artistService.updateArtist(id, artist);
+        redirectAttributes.addFlashAttribute("successMessage", "Artiste modifié avec succès.");
         return "redirect:/artists/" + id;
     }
 
     // Suppression d'un artiste
     @DeleteMapping("/artists/{id}")
-    public String deleteArtist(@PathVariable Long id) {
-        artistService.deleteArtist(id);
+    public String deleteArtist(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            artistService.deleteArtist(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Artiste supprimé avec succès.");
+        } catch (ResponseStatusException e) {
+            // L'artiste n'existe pas (ou plus)
+            redirectAttributes.addFlashAttribute("errorMessage", "Échec de la suppression de l'artiste !");
+        }
         return "redirect:/artists";
     }
 }
